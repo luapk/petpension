@@ -5,7 +5,7 @@ import {
 } from "recharts";
 
 // ---------------------------------------------------------------------------
-// THE PET PENSION — IAMS US TRIAL — COHORT SENSITIVITY MODEL
+// THE PET PENSION: IAMS US TRIAL: COHORT SENSITIVITY MODEL
 // Primary value lever: IAMS retention + share-of-wallet uplift.
 // Secondary lever: Banfield recirculation (cost-to-serve vs attach margin).
 // All defaults are either SOURCED (from researched market data) or INTERNAL
@@ -20,9 +20,9 @@ const C = {
   text: "#e8efe9",
   dim: "#8aa094",
   faint: "#5c6f67",
-  green: "#5fbf8e",     // PRIMARY — IAMS Dog / retention & wallet
+  green: "#5fbf8e",     // PRIMARY: IAMS Dog / retention & wallet
   greenDk: "#2f6b4e",
-  amber: "#e0a458",     // SECONDARY — IAMS Cat / Banfield recirculation
+  amber: "#e0a458",     // SECONDARY: IAMS Cat / Banfield recirculation
   amberDk: "#8a5f28",
   red: "#d97a6c",
 };
@@ -206,11 +206,12 @@ function KPI({ label, value, accent, note }) {
 }
 
 // ========================= EXECUTIVE SUMMARY (TAB 1) =======================
-function StatBig({ num, label }) {
+function StatBig({ num, label, src }) {
   return (
     <div style={{ flex: 1, minWidth: 140 }}>
       <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 38, fontWeight: 600, color: C.amber, lineHeight: 1 }}>{num}</div>
       <div style={{ fontSize: 12, color: C.dim, marginTop: 8, lineHeight: 1.45 }}>{label}</div>
+      {src && <div style={{ fontSize: 10, color: C.faint, marginTop: 6, fontStyle: "italic" }}>{src}</div>}
     </div>
   );
 }
@@ -309,7 +310,7 @@ function ExecSummary({ onSeeModel }) {
             A pet pension from IAMS. Every purchase quietly sets points aside for your pet's healthcare in old age, redeemable when it matters most across the largest veterinary network on earth. The food you already buy, caring for them twice.
           </div>
           <div style={{ display: "inline-block", marginTop: 24, border: `1px solid ${C.green}55`, color: C.green, borderRadius: 30, padding: "9px 18px", fontFamily: "'Fraunces', serif", fontSize: 16, fontStyle: "italic" }}>
-            “Healthy for Life. Cared for after.”
+            “Walking the Healthy for Life walk”
           </div>
         </div>
 
@@ -323,10 +324,10 @@ function ExecSummary({ onSeeModel }) {
             No one opens a savings account for a puppy. Insurance feels like betting against your own dog. So the cost of the senior years arrives as a shock, and as guilt. A pension does the saving for them, out of a purchase they already make, without ever asking them to decide to save.
           </div>
           <div style={{ display: "flex", gap: 20, flexWrap: "wrap", background: C.panel2, border: `1px solid ${C.hair}`, borderRadius: 12, padding: "22px 24px" }}>
-            <StatBig num="8 in 10" label="US owners underestimate the lifetime cost of care" />
-            <StatBig num="1 in 5" label="have any savings or insurance set aside for it" />
-            <StatBig num="$60,602" label="top-end lifetime cost of a US dog, and rising" />
-            <StatBig num="5.3 vs 1.4%" label="vet-cost inflation now outpaces food, every year" />
+            <StatBig num="8 in 10" label="US owners underestimate the lifetime cost of care" src="Synchrony 2025 Pet Lifetime of Care Study" />
+            <StatBig num="1 in 5" label="have any savings or insurance set aside for it" src="Synchrony 2025 Pet Lifetime of Care Study" />
+            <StatBig num="$60,602" label="top-end lifetime cost of a US dog, and rising" src="Synchrony 2025 Pet Lifetime of Care Study" />
+            <StatBig num="5.3 vs 1.4%" label="vet-cost inflation now outpaces food, every year" src="US Bureau of Labor Statistics, Feb 2026" />
           </div>
         </div>
 
@@ -380,7 +381,7 @@ function ExecSummary({ onSeeModel }) {
             <MktCard tag="POSITIONING" title="From nutrition to lifelong guardian"
               body="Move IAMS from premium nutrition to the brand that looks after a pet's whole life, including the part owners are most afraid of. The fund is the proof, not the slogan." />
             <MktCard tag="THE LAUNCH" title="A film about growing old together"
-              body="A pet ageing beside its owner. Everyday feeding, intercut with the future care it quietly funded. The reveal: you were saving all along. Endline: <i>Healthy for Life. Cared for after.</i>" />
+              body="A pet ageing beside its owner. Everyday feeding, intercut with the future care it quietly funded. The reveal: you were saving all along. Endline: <i>Walking the Healthy for Life walk</i>" />
             <MktCard tag="THE STATEMENT IS THE MEDIA" title="A touchpoint people actually open"
               body="Most loyalty is forgettable. A growing fund for someone you love is something you check. The monthly pension statement becomes our richest owned, recurring channel, and a natural home for preventive-care nudges." />
             <MktCard tag="EARN VIA PARTNERS" title="Co-branded, not disintermediated"
@@ -544,7 +545,7 @@ function ModelTab() {
           </div>
           <div style={{ display: "flex", gap: 14, fontSize: 10.5 }}>
             <span style={{ color: C.green }}>● SOURCED &nbsp;<span style={{ color: C.faint }}>researched anchor</span></span>
-            <span style={{ color: C.amber }}>● INTERNAL &nbsp;<span style={{ color: C.faint }}>Mars placeholder — replace</span></span>
+            <span style={{ color: C.amber }}>● INTERNAL &nbsp;<span style={{ color: C.faint }}>Mars placeholder, replace</span></span>
           </div>
         </div>
       </div>
@@ -633,7 +634,7 @@ function ModelTab() {
 
       {/* Inputs */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))", gap: 14 }}>
-        <Section title="Cohort &amp; tiered accrual" accent={C.green} sub="EARN — base rate plus preventive-behaviour bonuses">
+        <Section title="Cohort &amp; tiered accrual" accent={C.green} sub="EARN: base rate plus preventive-behaviour bonuses">
           <Slider label="Trial cohort (households)" tag="INTERNAL" value={cohort} set={setCohort} min={5000} max={250000} step={5000} suffix="" accent={C.green} />
           <Slider label="Qualifying IAMS spend / hh / yr" tag="INTERNAL" value={spend} set={setSpend} min={200} max={1600} step={20} suffix="$" accent={C.green} />
           <Slider label="Base earn rate" tag="INTERNAL" value={baseEarn} set={setBaseEarn} min={1} max={6} step={0.5} suffix="%" accent={C.green} />
@@ -645,7 +646,7 @@ function ModelTab() {
           <Slider label="…activity tier adoption" tag="INTERNAL" value={tActAdopt} set={setTActAdopt} min={0} max={100} step={5} suffix="%" accent={C.green} />
         </Section>
 
-        <Section title="Retention &amp; wallet" accent={C.green} sub="PRIMARY VALUE LEVER — vs a no-pension counterfactual">
+        <Section title="Retention &amp; wallet" accent={C.green} sub="PRIMARY VALUE LEVER: vs a no-pension counterfactual">
           <Slider label="Base annual retention (no pension)" tag="INTERNAL" value={baseRet} set={setBaseRet} min={50} max={92} step={1} suffix="%" accent={C.green} />
           <Slider label="Retention uplift from pension" tag="INTERNAL" value={retUplift} set={setRetUplift} min={0} max={22} step={1} suffix="pp" accent={C.green} />
           <Slider label="Share-of-wallet uplift" tag="INTERNAL" value={sowUplift} set={setSowUplift} min={0} max={40} step={1} suffix="%" accent={C.green} />
@@ -663,11 +664,11 @@ function ModelTab() {
           </div>
         </Section>
 
-        <Section title="Banfield recirculation" accent={C.amber} sub="SECONDARY LEVER — the two ratios that flip redemption from cost to gain">
+        <Section title="Banfield recirculation" accent={C.amber} sub="SECONDARY LEVER: the two ratios that flip redemption from cost to gain">
           <Slider label="Cost-to-serve ratio" tag="INTERNAL" value={costServe} set={setCostServe} min={40} max={90} step={1} suffix="%" accent={C.amber} />
           <Slider label="Attach / incremental-margin ratio" tag="INTERNAL" value={attach} set={setAttach} min={0} max={60} step={1} suffix="%" accent={C.amber} />
           <div style={{ fontSize: 10.5, color: C.faint, marginTop: 6, lineHeight: 1.5 }}>
-            When attach margin exceeds cost-to-serve, a redeemed point <b style={{ color: C.amber }}>makes</b> Mars money — footfall into owned clinics + therapeutic-diet attach. These are the two figures to extract from Banfield's P&amp;L first. Cost-to-serve inflates with vet costs over time.
+            When attach margin exceeds cost-to-serve, a redeemed point <b style={{ color: C.amber }}>makes</b> Mars money: footfall into owned clinics + therapeutic-diet attach. These are the two figures to extract from Banfield's P&amp;L first. Cost-to-serve inflates with vet costs over time.
           </div>
         </Section>
 
@@ -684,7 +685,7 @@ function ModelTab() {
       {/* Footnotes */}
       <div style={{ marginTop: 26, borderTop: `1px solid ${C.hair}`, paddingTop: 16, fontSize: 11, color: C.faint, lineHeight: 1.7 }}>
         <b style={{ color: C.dim }}>How to read it.</b> The model tracks one IAMS enrolment cohort against a no-pension counterfactual. Primary value (green) is the incremental gross margin from enrolled households churning less and consolidating more spend. Secondary value (amber) is the net effect of redemptions flowing into Mars's own vet network. The float chart shows why the middle years look expensive: contributions accrue level while the senior-care liability is back-loaded.<br />
-        <b style={{ color: C.dim }}>Sourced anchors:</b> vet inflation ≈ 5.3% vs food ≈ 1.4% (BLS, early 2026); redemption ≈ 67–69% typical (loyalty accounting); subscription spend/retention premium (Chewy FY25). <b style={{ color: C.dim }}>Internal placeholders</b> (cohort, spend, earn rates, retention, margin, CAC, build/run cost, cost-to-serve, attach) must be replaced with Mars figures — they are scaffolding, not forecasts. No absolute returns are asserted; this is a sensitivity instrument.
+        <b style={{ color: C.dim }}>Sourced anchors:</b> vet inflation ≈ 5.3% vs food ≈ 1.4% (BLS, early 2026); redemption ≈ 67–69% typical (loyalty accounting); subscription spend/retention premium (Chewy FY25). <b style={{ color: C.dim }}>Internal placeholders</b> (cohort, spend, earn rates, retention, margin, CAC, build/run cost, cost-to-serve, attach) must be replaced with Mars figures. They are scaffolding, not forecasts. No absolute returns are asserted; this is a sensitivity instrument.
       </div>
     </div>
   );
